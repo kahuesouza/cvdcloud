@@ -3510,6 +3510,10 @@ window.CVD = {
       "tags": [
         "Desgaste e preparo",
         "Medo de desgastar dente saudável"
+      ],
+      "esps": [
+        "dentistica",
+        "orto-odontoped"
       ]
     },
     {
@@ -3522,6 +3526,10 @@ window.CVD = {
       "tags": [
         "Desgaste e preparo",
         "Medo de desgastar dente saudável"
+      ],
+      "esps": [
+        "dentistica",
+        "orto-odontoped"
       ]
     },
     {
@@ -5738,7 +5746,7 @@ window.CVD = {
       "nome": "Ortognática"
     }
   ],
-  "rev": 1794918279240,
+  "rev": 1795443053546,
   "filtros": {
     "aplicacoes": {
       "desgaste": "Desgaste e preparo",
