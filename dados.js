@@ -89,6 +89,13 @@ window.CVD = {
       "icone": "pilula",
       "resumo": "Pontas T1T e T1UX · encaixes D, E e N",
       "nota": "Pontas de ultrassom de alta performance, compatíveis com a maioria dos piezoelétricos do mercado. T1T (profilaxia, raspagem e manutenção) e T1UX com Diamante CVD (manchas, biofilme, próteses e peri-implantar). Encaixes D, E e N. 30 dias de garantia de compatibilidade e performance, ou o dinheiro de volta. Os valores seguem a política comercial: confira se não houve alteração antes de passar ao cliente."
+    },
+    {
+      "id": "perio-mate",
+      "nome": "Perio-mate",
+      "icone": "spray",
+      "resumo": "Manutenção do equipamento",
+      "img": "img/perio-mate.webp"
     }
   ],
   "materiais": [
@@ -1407,6 +1414,14 @@ window.CVD = {
       "galeria": "elo",
       "semDownload": true,
       "tags": []
+    },
+    {
+      "titulo": "Manutenção do Perio-mate",
+      "produto": "perio-mate",
+      "tipo": "uso",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/proc-56-manutencao-perio-mate.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/proc-56-manutencao-perio-mate.mp4",
+      "mb": 81.8
     }
   ],
   "marcas": [
@@ -4915,15 +4930,6 @@ window.CVD = {
         "Prótese e cimentação",
         "Medo de desgastar dente saudável"
       ]
-    },
-    {
-      "titulo": "Manutenção do Perio-mate",
-      "esp": "profilaxia",
-      "topico": "profilaxia",
-      "mb": 81.8,
-      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/proc-56-manutencao-perio-mate.mp4",
-      "local": "arquivos/procedimentos/proc-56-manutencao-perio-mate.mp4",
-      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/proc-56-manutencao-perio-mate.mp4"
     }
   ],
   "galerias": {
@@ -5755,7 +5761,7 @@ window.CVD = {
       "nome": "Ortognática"
     }
   ],
-  "rev": 1796042595999,
+  "rev": 1796045485733,
   "filtros": {
     "aplicacoes": {
       "desgaste": "Desgaste e preparo",
