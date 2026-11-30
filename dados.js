@@ -4915,6 +4915,15 @@ window.CVD = {
         "Prótese e cimentação",
         "Medo de desgastar dente saudável"
       ]
+    },
+    {
+      "titulo": "Manutenção do Perio-mate",
+      "esp": "profilaxia",
+      "topico": "profilaxia",
+      "mb": 81.8,
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/proc-56-manutencao-perio-mate.mp4",
+      "local": "arquivos/procedimentos/proc-56-manutencao-perio-mate.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/proc-56-manutencao-perio-mate.mp4"
     }
   ],
   "galerias": {
@@ -5746,7 +5755,7 @@ window.CVD = {
       "nome": "Ortognática"
     }
   ],
-  "rev": 1795443053546,
+  "rev": 1796042595999,
   "filtros": {
     "aplicacoes": {
       "desgaste": "Desgaste e preparo",
