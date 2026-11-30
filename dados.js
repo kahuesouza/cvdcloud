@@ -1422,6 +1422,136 @@ window.CVD = {
       "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/proc-56-manutencao-perio-mate.mp4",
       "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/proc-56-manutencao-perio-mate.mp4",
       "mb": 81.8
+    },
+    {
+      "titulo": "Depoimento · 14/08/2026 · vídeo 1",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-01.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-01.mp4",
+      "mb": 2.9,
+      "thumb": "img/depo/dep-01.webp"
+    },
+    {
+      "titulo": "Depoimento · 14/08/2026 · vídeo 2",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-02.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-02.mp4",
+      "mb": 5.1,
+      "thumb": "img/depo/dep-02.webp"
+    },
+    {
+      "titulo": "Depoimento · 28/09/2026 · vídeo 1",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-03.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-03.mp4",
+      "mb": 0.3,
+      "thumb": "img/depo/dep-03.webp"
+    },
+    {
+      "titulo": "Depoimento · 28/09/2026 · vídeo 2",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-04.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-04.mp4",
+      "mb": 1.6,
+      "thumb": "img/depo/dep-04.webp"
+    },
+    {
+      "titulo": "Depoimento · 28/09/2026 · vídeo 3",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-05.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-05.mp4",
+      "mb": 3.8,
+      "thumb": "img/depo/dep-05.webp"
+    },
+    {
+      "titulo": "Depoimento · 28/09/2026 · vídeo 4",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-06.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-06.mp4",
+      "mb": 4,
+      "thumb": "img/depo/dep-06.webp"
+    },
+    {
+      "titulo": "Depoimento · 28/09/2026 · vídeo 5",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-07.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-07.mp4",
+      "mb": 5.4,
+      "thumb": "img/depo/dep-07.webp"
+    },
+    {
+      "titulo": "Depoimento · 28/09/2026 · vídeo 6",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-08.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-08.mp4",
+      "mb": 5.3,
+      "thumb": "img/depo/dep-08.webp"
+    },
+    {
+      "titulo": "Depoimento · 28/09/2026 · vídeo 7",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-09.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-09.mp4",
+      "mb": 8,
+      "thumb": "img/depo/dep-09.webp"
+    },
+    {
+      "titulo": "Depoimento · 28/09/2026 · vídeo 8",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-10.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-10.mp4",
+      "mb": 7.6,
+      "thumb": "img/depo/dep-10.webp"
+    },
+    {
+      "titulo": "Depoimento · 28/09/2026 · vídeo 9",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-11.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-11.mp4",
+      "mb": 7.1,
+      "thumb": "img/depo/dep-11.webp"
+    },
+    {
+      "titulo": "Depoimento · 28/09/2026 · vídeo 10",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-12.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-12.mp4",
+      "mb": 2.8,
+      "thumb": "img/depo/dep-12.webp"
+    },
+    {
+      "titulo": "Depoimento · 28/09/2026 · vídeo 11",
+      "tipo": "depoimento",
+      "produto": "geral",
+      "idioma": "pt",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-13.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/depoimentos/dep-13.mp4",
+      "mb": 1.3,
+      "thumb": "img/depo/dep-13.webp"
     }
   ],
   "marcas": [
@@ -5761,7 +5891,7 @@ window.CVD = {
       "nome": "Ortognática"
     }
   ],
-  "rev": 1796045485733,
+  "rev": 1796072949694,
   "filtros": {
     "aplicacoes": {
       "desgaste": "Desgaste e preparo",

@@ -408,6 +408,7 @@ const TIPOS = {
   instalacao:{nome:'Instalação',ic:'chave'}, uso:{nome:'Modo de uso',ic:'play'}, bula:{nome:'Bulas',ic:'pilula'},
   comparativo:{nome:'Comparativos',ic:'tabela'}, apoio:{nome:'Vídeos de apoio',ic:'boia'}, landing:{nome:'Páginas',ic:'globo'},
   marketing:{nome:'Marketing',ic:'mega'}, treinamento:{nome:'Treinamentos',ic:'capelo'},
+  depoimento:{nome:'Depoimentos',ic:'play'},
 };
 const GRUPOS_ABA = [
   {id:'videos', nome:'Vídeos', tipos:['video3d','instalacao','uso','apoio']},
@@ -584,6 +585,7 @@ function telaInicio(){
     <div class="lista">
       ${outros.map(p=>linkRow('#/produto/'+p.id, p.icone, esc(p.nome))).join('')}
       ${linkRow('#/posvenda','chave','Pós-venda','Instalar e usar')}
+      ${linkRow('#/depoimentos','play','Depoimentos de dentistas',cont('depoimento'))}
       ${linkRow('#/clips','tv','CVD Clips Pro','Modo TV')}
       ${linkRow('#/tipo/comparativo','tabela','Tabela Comparativa dos Piezos',cont('comparativo'))}
       ${linkRow('#/coating','cubo','CVDcoating','Fotos, vídeos e logos')}
@@ -1008,6 +1010,10 @@ function telaMarketing(){
   const pastas = itens.filter(m=>m.pasta), docs = itens.filter(m=>!m.pasta&&m.tipo==='marketing'), tr = itens.filter(m=>m.tipo==='treinamento');
   return { titulo:'Marketing', voltar:'#/', corpo: largo('Marketing','Artes, campanhas e treinamentos para usar com o cliente.')
     + secao('Artes e campanhas', pastas.length) + lista(pastas,{produto:true}) + (docs.length?secao('Para enviar')+lista(docs):'') + secao('Treinamentos') + lista(tr) };
+}
+function telaDepoimentos(){
+  const itens = D.materiais.filter(m=>m.tipo==='depoimento');
+  return { titulo:'Depoimentos', voltar:'#/', corpo: largo('Depoimentos de dentistas', `${itens.length} vídeos de dentistas testando o equipamento. Toque para assistir ou baixar.`) + lista(itens) };
 }
 let KIT_LINK = '';
 function montarKit(){
@@ -1760,7 +1766,7 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v154';
+const VERSAO_APP = 'v155';
 function gateHtml(corpo){ return `<div class="gate-in"><img class="logo-g" src="img/logo.svg" alt="cvdcloud">${corpo}</div>`; }
 const LOADER = '<div class="loader-linha" role="status" aria-label="Carregando"></div>';
 function gateMostrar(html){ document.body.classList.add('gate-on'); gateEl.innerHTML = gateHtml(html); }
@@ -1869,6 +1875,7 @@ function escolherTela(){
   if(a==='posvenda') return telaPosVenda(b);
   if(a==='clips') return telaClips();
   if(a==='marketing') return telaMarketing();
+  if(a==='depoimentos') return telaDepoimentos();
   if(a==='marca') return telaMarca();
   if(a==='galeria') return telaGaleria(b);
   if(a==='salvos') return telaSalvos();
