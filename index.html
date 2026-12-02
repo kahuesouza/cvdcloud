@@ -260,6 +260,11 @@ details.outros[open] summary svg{transform:rotate(90deg)}
 .form input,.form select,.form textarea{font:inherit;font-size:16px;font-weight:500;color:var(--texto);background:var(--surface-2);border:1.5px solid transparent;border-radius:12px;padding:13px 14px;width:100%;outline:none;transition:border-color .15s}
 .form textarea{min-height:120px;resize:vertical}
 .form input:focus,.form select:focus,.form textarea:focus{border-color:var(--acento)}
+.senha-w{position:relative;display:block}
+.senha-w input{width:100%;padding-right:50px}
+.olho{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--sub);cursor:pointer;padding:0}
+.olho svg{width:20px;height:20px}
+.olho.on{color:var(--acento)}
 .erro-f{color:var(--erro);font-size:13px;font-weight:600;margin:0;min-height:0}
 .link-b{color:var(--acento-tinta);font-weight:700;font-size:13.5px;text-align:center;padding:8px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-2);border-radius:12px;padding:4px;margin-top:16px}
@@ -1766,10 +1771,30 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v156';
+const VERSAO_APP = 'v157';
 function gateHtml(corpo){ return `<div class="gate-in"><img class="logo-g" src="img/logo.svg" alt="cvdcloud">${corpo}</div>`; }
 const LOADER = '<div class="loader-linha" role="status" aria-label="Carregando"></div>';
-function gateMostrar(html){ document.body.classList.add('gate-on'); gateEl.innerHTML = gateHtml(html); }
+/* olho para mostrar/ocultar senha nos campos type=password */
+const OLHO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+function olhosSenha(raiz){
+  (raiz || document).querySelectorAll('input[type=password]:not([data-olho])').forEach(inp => {
+    inp.dataset.olho = '1';
+    const w = document.createElement('span'); w.className = 'senha-w';
+    inp.parentNode.insertBefore(w, inp); w.appendChild(inp);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'olho'; b.setAttribute('aria-label', 'Mostrar senha'); b.innerHTML = OLHO_SVG;
+    w.appendChild(b);
+  });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.olho'); if(!b) return;
+  e.preventDefault();
+  const inp = b.parentNode.querySelector('input'); if(!inp) return;
+  const mostra = inp.type === 'password';
+  inp.type = mostra ? 'text' : 'password';
+  b.classList.toggle('on', mostra);
+  b.setAttribute('aria-label', mostra ? 'Ocultar senha' : 'Mostrar senha');
+});
+function gateMostrar(html){ document.body.classList.add('gate-on'); gateEl.innerHTML = gateHtml(html); olhosSenha(gateEl); }
 function gateFechar(){ document.body.classList.remove('gate-on'); gateEl.innerHTML = ''; }
 const DOM_TXT = `<span class="dom">@cvdvale.com.br</span> ou <span class="dom">@cvdentus.com.br</span>`;
 function atualizarGate(){
@@ -1894,7 +1919,7 @@ function pintar(){
     + `<a class="ibtn" href="#/conta" aria-label="Minha conta" style="${CONTA() && CONTA().user ? 'color:var(--acento)' : ''}">${ic('usuario')}</a>`
     + `<button class="ibtn" data-tema aria-label="${temaEscuro()?'Usar visual branco':'Usar visual escuro'}">${ic(temaEscuro()?'sol':'lua')}</button></div>`
     + `<button class="busca-topo" data-busca aria-label="Buscar">${ic('busca')}<span>Buscar material, vídeo ou ponta</span></button>`;
-  app.innerHTML = tela.corpo;
+  app.innerHTML = tela.corpo; olhosSenha(app);
   const atual = qualNav(a, b);
   pintarAlertaContas(); atualizarNovas();
   navEl.innerHTML = NAV.map(([href,nome,icn,k])=>`<a href="${href}" class="${k===atual?'on':''}">${ic(icn)}${nome}</a>`).join('');
