@@ -5060,6 +5060,18 @@ window.CVD = {
         "Prótese e cimentação",
         "Medo de desgastar dente saudável"
       ]
+    },
+    {
+      "titulo": "Remoção de resina pós-bracket sob luz negra",
+      "esp": "orto-odontoped",
+      "topico": "amalgama-resina",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/proc-57-remocao-resina-pos-bracket-luz-negra.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/proc-57-remocao-resina-pos-bracket-luz-negra.mp4",
+      "mb": 9.4,
+      "thumb": "img/proc/orto-odontoped-remocao-de-resina-pos-bracket-luz-negra.webp",
+      "tags": [
+        "Ortodontia e odontopediatria"
+      ]
     }
   ],
   "galerias": {
@@ -5891,7 +5903,7 @@ window.CVD = {
       "nome": "Ortognática"
     }
   ],
-  "rev": 1796072949694,
+  "rev": 1796222731302,
   "filtros": {
     "aplicacoes": {
       "desgaste": "Desgaste e preparo",
