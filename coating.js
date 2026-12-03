@@ -1,6 +1,6 @@
 /* Área CVDcoating: fotos, vídeos, logos e arquivos de origem. Originais no release "coating" de cvdentus-arquivos. */
 window.CVD_COATING = {
- "rev": 1796310766481,
+ "rev": 1796311163389,
  "grupos": [
   {
    "id": "logos",
@@ -385,7 +385,8 @@ window.CVD_COATING = {
      "ext": "pptx",
      "mb": 156,
      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/apresentacao-cvdcoating.pptx",
-     "arq": "apresentacao-cvdcoating.pptx"
+     "arq": "apresentacao-cvdcoating.pptx",
+     "thumb": "img/coating/t/apresentacao-cvdcoating-pptx.webp"
     }
    ]
   }

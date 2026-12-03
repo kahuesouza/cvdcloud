@@ -868,7 +868,7 @@ function telaCoating(){
   if(!COAT) return telaInicio();
   const total = COAT.grupos.reduce((s, g) => s + g.itens.length, 0);
   const cards = g => `<div class="grade">${g.itens.map((it, i) => it.tipo === 'arq'
-      ? `<a class="cartao anima" style="--i:${i}" href="${esc(it.url)}" download><span class="im"><span class="ext">${esc(it.ext.toUpperCase())}</span></span><b>${esc(it.nome)}</b><small>${esc(it.ext.toUpperCase())} · ${fmtTam(it.mb)}</small></a>`
+      ? `<a class="cartao anima" style="--i:${i}" href="${esc(it.url)}" download><span class="im">${it.thumb ? `<img loading="lazy" src="${esc(it.thumb)}" alt="${esc(it.nome)}">` : `<span class="ext">${esc(it.ext.toUpperCase())}</span>`}</span><b>${esc(it.nome)}</b><small>${esc(it.ext.toUpperCase())} · ${fmtTam(it.mb)}</small></a>`
       : `<button class="cartao anima" style="--i:${i}" data-coat="${esc(it.id)}"><span class="im"><img loading="lazy" src="img/coating/t/${esc(it.id)}.webp" alt="${esc(it.nome)}">${it.tipo === 'video' ? `<span class="ext">VÍDEO</span>` : ''}</span><b>${esc(it.nome)}</b><small>${it.tipo === 'video' ? 'Vídeo' : 'Imagem'} · ${fmtTam(it.mb)}</small></button>`).join('')}</div>`;
   return { titulo: 'CVDcoating', voltar: '#/', corpo: largo('CVDcoating', `${total} arquivos: fotos, vídeos, logos e fundos. Toque para ver e baixar.`)
     + COAT.grupos.map(g => secao(g.nome, g.itens.length) + cards(g)).join('') };
@@ -1771,7 +1771,7 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v161';
+const VERSAO_APP = 'v162';
 function gateHtml(corpo){ return `<div class="gate-in"><img class="logo-g" src="img/logo.svg" alt="cvdcloud">${corpo}</div>`; }
 const LOADER = '<div class="loader-linha" role="status" aria-label="Carregando"></div>';
 /* olho para mostrar/ocultar senha nos campos type=password */
