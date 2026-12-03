@@ -1076,7 +1076,7 @@ window.CVD = {
       "ano": 2024,
       "url": "https://cloud.cvdentus.com.br/arquivos/livros/folder-dentsurg-pro-cirurgico-2024.pdf",
       "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/livros/folder-dentsurg-pro-cirurgico-2024.pdf",
-      "mb": 1.4,
+      "mb": 3.1,
       "tags": [
         "Desgaste e preparo",
         "Prótese e cimentação",
@@ -5903,7 +5903,7 @@ window.CVD = {
       "nome": "Ortognática"
     }
   ],
-  "rev": 1796306720830,
+  "rev": 1796307373015,
   "filtros": {
     "aplicacoes": {
       "desgaste": "Desgaste e preparo",
