@@ -84,6 +84,27 @@ main{max-width:720px;margin:0 auto;padding:6px 18px 28px}
 .tile.destaque small{color:color-mix(in srgb,var(--bg) 65%,transparent)}
 .tile.destaque .seta{margin-left:auto;opacity:.7;display:flex}
 
+/* novidades (carrossel de banners) */
+.novd{margin-top:6px}
+.novd-trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none;margin:12px -18px 0;padding:0 18px;touch-action:pan-x pan-y}
+.novd-trilho::-webkit-scrollbar{display:none}
+.novd-s{position:relative;flex:0 0 100%;scroll-snap-align:start;height:clamp(200px,46vw,300px);border-radius:18px;overflow:hidden;background:#0b1020;color:#fff;display:block;box-shadow:0 10px 28px -14px rgba(10,20,60,.55)}
+.novd-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .8s var(--ease)}
+.novd-s:hover img{transform:scale(1.03)}
+.novd-s::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,28,0) 30%,rgba(6,10,28,.85) 100%)}
+.novd-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:16px 18px;display:grid;gap:4px}
+.novd-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9db9f8}
+.novd-t{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.novd-p{font-size:13px;opacity:.85;line-height:1.35}
+.novd-go{justify-self:start;margin-top:6px;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;background:#fff;color:#1d4ed8;padding:8px 14px;border-radius:999px}
+.novd-go svg{width:14px;height:14px;fill:currentColor;stroke:none}
+.novd-ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.novd-ctrl button.seta-n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--acento-fundo);color:var(--acento-tinta)}
+.novd-ctrl button.seta-n svg{width:16px;height:16px}
+.novd-ctrl .prev svg{transform:rotate(180deg)}
+.novd-dots{display:flex;gap:7px}
+.novd-dot{width:8px;height:8px;border-radius:99px;background:var(--linha);transition:width .3s var(--ease),background .3s}
+.novd-dot.on{width:22px;background:var(--acento)}
 /* equipamentos */
 .rolagem{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -18px 0;padding:0 18px 4px;scrollbar-width:none}
 .rolagem::-webkit-scrollbar{display:none}
@@ -580,6 +601,7 @@ function telaInicio(){
   ].join('');
   return { titulo:'Materiais', inicio:true, corpo: `
     ${bannerInstalar()}
+    ${bannerNovidades()}
     ${secao('Equipamentos')}
     <div class="rolagem">${cards}</div>
     ${areaPontas}
@@ -1460,6 +1482,48 @@ const ehSamsung = () => /SamsungBrowser/i.test(navigator.userAgent);
 const ehIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstalar = e; if(!location.hash || location.hash==='#/') render(); });
 window.addEventListener('appinstalled', () => { promptInstalar = null; render(); });
+/* Novidades: banners que passam sozinhos em loop; a pessoa também pode arrastar, usar as setas ou os pontinhos */
+const NOVIDADES = [
+  { url: 'https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/aula-piezo-cvdentus-pt.mp4', img: 'img/novidades/piezo-pt.webp', kicker: 'Aula rápida · 2 min 54', titulo: 'O que é Piezo?', texto: 'Entenda o que existe dentro de um ultrassom piezoelétrico.' },
+  { url: 'https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/manutencao-periomate-cvdentus.mp4', img: 'img/novidades/periomate.webp', kicker: 'Manutenção · NSK Perio-Mate · 1 min 05', titulo: 'Como limpar o seu Perio-Mate', texto: 'O passo a passo em 8 etapas, com a Dra. Mariana Maia.' },
+];
+function bannerNovidades(){
+  const idDe = u => { const m = D.materiais.find(x => x.url === u); return m ? m.id : null; };
+  const slides = NOVIDADES.map((n, i) => {
+    const id = idDe(n.url);
+    return `<a class="novd-s" href="${esc(n.url)}" ${id ? `data-video="${id}"` : 'target="_blank" rel="noopener"'} aria-label="${esc(n.titulo)}">
+      <img src="${esc(n.img)}" alt="" loading="${i ? 'lazy' : 'eager'}">
+      <span class="novd-txt"><span class="novd-k">${esc(n.kicker)}</span><span class="novd-t">${esc(n.titulo)}</span><span class="novd-p">${esc(n.texto)}</span><span class="novd-go">${ic('playcheio')}Assistir</span></span></a>`;
+  }).join('');
+  const dots = NOVIDADES.map((n, i) => `<button class="novd-dot${i ? '' : ' on'}" data-i="${i}" aria-label="Novidade ${i + 1}"></button>`).join('');
+  return `<section class="novd anima" aria-roledescription="carrossel" aria-label="Novidades">
+    <div class="sec"><h2>Novidades</h2></div>
+    <div class="novd-trilho">${slides}</div>
+    <div class="novd-ctrl"><button class="seta-n prev" data-novd="-1" aria-label="Anterior">${ic('seta')}</button><div class="novd-dots">${dots}</div><button class="seta-n next" data-novd="1" aria-label="Próxima">${ic('seta')}</button></div>
+  </section>`;
+}
+let novdPausaAte = 0;
+const novdPos = t => { const b = t.children[0].offsetLeft; return [...t.children].map(c => c.offsetLeft - b); };
+const novdAtual = t => { const p = novdPos(t); let m = 0; p.forEach((v, i) => { if(Math.abs(v - t.scrollLeft) < Math.abs(p[m] - t.scrollLeft)) m = i; }); return m; };
+const novdIr = (t, i) => t.scrollTo({ left: novdPos(t)[i], behavior: 'smooth' });
+setInterval(() => {
+  if(reduzido || document.hidden || Date.now() < novdPausaAte) return;
+  const t = document.querySelector('.novd-trilho'); if(!t || t.children.length < 2) return;
+  novdIr(t, (novdAtual(t) + 1) % t.children.length);
+}, 6000);
+document.addEventListener('pointerdown', e => { if(e.target.closest && e.target.closest('.novd')) novdPausaAte = Date.now() + 12000; }, true);
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.novd-ctrl button'); if(!b) return;
+  const sec = b.closest('.novd'), t = sec.querySelector('.novd-trilho'), n = t.children.length;
+  novdPausaAte = Date.now() + 12000;
+  let i = b.dataset.novd !== undefined ? novdAtual(t) + Number(b.dataset.novd) : Number(b.dataset.i);
+  novdIr(t, (i + n) % n);
+}, true);
+document.addEventListener('scroll', e => {
+  const t = e.target; if(!t.classList || !t.classList.contains('novd-trilho')) return;
+  const i = novdAtual(t);
+  t.closest('.novd').querySelectorAll('.novd-dot').forEach((d, k) => d.classList.toggle('on', k === i));
+}, true);
 function bannerInstalar(){
   if(appInstalado() || ls.get('ocultarInstalar', false)) return '';
   const x = `<button class="x" data-fechar-instalar aria-label="Fechar">${ic('x')}</button>`;
@@ -1771,7 +1835,7 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v164';
+const VERSAO_APP = 'v165';
 function gateHtml(corpo){ return `<div class="gate-in"><img class="logo-g" src="img/logo.svg" alt="cvdcloud">${corpo}</div>`; }
 const LOADER = '<div class="loader-linha" role="status" aria-label="Carregando"></div>';
 /* olho para mostrar/ocultar senha nos campos type=password */
