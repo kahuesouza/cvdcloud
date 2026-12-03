@@ -1,6 +1,6 @@
 /* Área CVDcoating: fotos, vídeos, logos e arquivos de origem. Originais no release "coating" de cvdentus-arquivos. */
 window.CVD_COATING = {
- "rev": 1794574438451,
+ "rev": 1796310766481,
  "grupos": [
   {
    "id": "logos",
@@ -152,7 +152,7 @@ window.CVD_COATING = {
      "nome": "20",
      "tipo": "img",
      "ext": "png",
-     "mb": 3.0,
+     "mb": 3,
      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/fotos-20.png",
      "arq": "fotos-20.png"
     },
@@ -371,6 +371,21 @@ window.CVD_COATING = {
      "mb": 0.2,
      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/padronagem-padronagem.ai",
      "arq": "padronagem-padronagem.ai"
+    }
+   ]
+  },
+  {
+   "id": "apresentacoes",
+   "nome": "Apresentação",
+   "itens": [
+    {
+     "id": "apresentacao-cvdcoating-pptx",
+     "nome": "Apresentação CVDcoating (PowerPoint)",
+     "tipo": "arq",
+     "ext": "pptx",
+     "mb": 156,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/apresentacao-cvdcoating.pptx",
+     "arq": "apresentacao-cvdcoating.pptx"
     }
    ]
   }
