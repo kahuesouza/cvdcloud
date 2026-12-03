@@ -1,6 +1,6 @@
 /* Área CVDcoating: fotos, vídeos, logos e arquivos de origem. Originais no release "coating" de cvdentus-arquivos. */
 window.CVD_COATING = {
- "rev": 1796311163389,
+ "rev": 1796317952881,
  "grupos": [
   {
    "id": "logos",
@@ -290,6 +290,183 @@ window.CVD_COATING = {
      "mb": 1.9,
      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/fotos-knife-img.png",
      "arq": "fotos-knife-img.png"
+    }
+   ]
+  },
+  {
+   "id": "videos",
+   "nome": "Vídeos",
+   "itens": [
+    {
+     "id": "videos-video-01",
+     "nome": "Entrevista: Alan (responsável pela planta) 1",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 6.6,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-01.mp4",
+     "arq": "videos-video-01.mp4"
+    },
+    {
+     "id": "videos-video-02",
+     "nome": "Entrevista: Luiz Figueiredo (gerente comercial)",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 21.8,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-02.mp4",
+     "arq": "videos-video-02.mp4"
+    },
+    {
+     "id": "videos-video-03",
+     "nome": "Entrevista: Alan 2",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 9.3,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-03.mp4",
+     "arq": "videos-video-03.mp4"
+    },
+    {
+     "id": "videos-video-04",
+     "nome": "Componente industrial",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 5.8,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-04.mp4",
+     "arq": "videos-video-04.mp4"
+    },
+    {
+     "id": "videos-video-05",
+     "nome": "Visita à fábrica",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 14,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-05.mp4",
+     "arq": "videos-video-05.mp4"
+    },
+    {
+     "id": "videos-video-06",
+     "nome": "O processo de DLC na CVDcoating",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 18.6,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-06.mp4",
+     "arq": "videos-video-06.mp4"
+    },
+    {
+     "id": "videos-video-07",
+     "nome": "Instrumentos cirúrgicos com DLC",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 1.4,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-07.mp4",
+     "arq": "videos-video-07.mp4"
+    },
+    {
+     "id": "videos-video-08",
+     "nome": "Dificuldade de encontrar solução personalizada",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 1.3,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-08.mp4",
+     "arq": "videos-video-08.mp4"
+    },
+    {
+     "id": "videos-video-09",
+     "nome": "Reduzir o esforço da máquina na metalmecânica",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 2.8,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-09.mp4",
+     "arq": "videos-video-09.mp4"
+    },
+    {
+     "id": "videos-video-10",
+     "nome": "Explicando a tecnologia",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 11.2,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-10.mp4",
+     "arq": "videos-video-10.mp4"
+    },
+    {
+     "id": "videos-video-11",
+     "nome": "Por que o DLC é ideal",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 1,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-11.mp4",
+     "arq": "videos-video-11.mp4"
+    },
+    {
+     "id": "videos-video-12",
+     "nome": "Vale a pena investir em revestimento DLC?",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 2.2,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-12.mp4",
+     "arq": "videos-video-12.mp4"
+    },
+    {
+     "id": "videos-video-13",
+     "nome": "3 problemas que seu negócio pode enfrentar com a abrasão",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 0.8,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-13.mp4",
+     "arq": "videos-video-13.mp4"
+    },
+    {
+     "id": "videos-video-14",
+     "nome": "Conheça os fundadores",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 5.4,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-14.mp4",
+     "arq": "videos-video-14.mp4"
+    },
+    {
+     "id": "videos-video-15",
+     "nome": "Benefícios do revestimento DLC em instrumentos cirúrgicos",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 0.4,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-15.mp4",
+     "arq": "videos-video-15.mp4"
+    },
+    {
+     "id": "videos-video-16",
+     "nome": "Mitos e verdades sobre o DLC",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 1.6,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-16.mp4",
+     "arq": "videos-video-16.mp4"
+    },
+    {
+     "id": "videos-video-17",
+     "nome": "3 coisas que você precisa saber sobre aplicação",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 1.1,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-17.mp4",
+     "arq": "videos-video-17.mp4"
+    },
+    {
+     "id": "videos-video-18",
+     "nome": "Etapas do processo de deposição DLC",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 1.6,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-18.mp4",
+     "arq": "videos-video-18.mp4"
+    },
+    {
+     "id": "videos-video-19",
+     "nome": "Conheça alguns dos nossos clientes",
+     "tipo": "video",
+     "ext": "mp4",
+     "mb": 1,
+     "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/coating/videos-video-19.mp4",
+     "arq": "videos-video-19.mp4"
     }
    ]
   },
