@@ -1228,6 +1228,7 @@ window.CVD = {
       "idioma": "pt",
       "novo": true,
       "mb": 78,
+      "thumb": "img/t/periomate-video.webp",
       "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/manutencao-periomate-cvdentus.mp4",
       "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/manutencao-periomate-cvdentus.mp4",
       "tags": []

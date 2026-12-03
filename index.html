@@ -1493,7 +1493,7 @@ function bannerNovidades(){
     const id = idDe(n.url);
     return `<a class="novd-s" href="${esc(n.url)}" ${id ? `data-video="${id}"` : 'target="_blank" rel="noopener"'} aria-label="${esc(n.titulo)}">
       <img src="${esc(n.img)}" alt="" loading="${i ? 'lazy' : 'eager'}">
-      <span class="novd-txt"><span class="novd-k">${esc(n.kicker)}</span><span class="novd-t">${esc(n.titulo)}</span><span class="novd-p">${esc(n.texto)}</span><span class="novd-go">${ic('playcheio')}Assistir</span></span></a>`;
+      <span class="novd-txt"><span class="novd-go">${ic('playcheio')}Assistir</span></span></a>`;
   }).join('');
   const dots = NOVIDADES.map((n, i) => `<button class="novd-dot${i ? '' : ' on'}" data-i="${i}" aria-label="Novidade ${i + 1}"></button>`).join('');
   return `<section class="novd anima" aria-roledescription="carrossel" aria-label="Novidades">
@@ -1835,7 +1835,7 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v165';
+const VERSAO_APP = 'v166';
 function gateHtml(corpo){ return `<div class="gate-in"><img class="logo-g" src="img/logo.svg" alt="cvdcloud">${corpo}</div>`; }
 const LOADER = '<div class="loader-linha" role="status" aria-label="Carregando"></div>';
 /* olho para mostrar/ocultar senha nos campos type=password */
