@@ -1055,7 +1055,7 @@ window.CVD = {
       "tipo": "catalogo",
       "produto": "dentsurg-pro",
       "idioma": "es",
-      "mb": 2.7,
+      "mb": 2.5,
       "url": "https://cloud.cvdentus.com.br/arquivos/catalogos/catalogo-dentsurg-pro-es.pdf",
       "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/catalogos/SPANISH_CATALOG_DS_PRO_OK.pdf",
       "tags": [
@@ -5903,7 +5903,7 @@ window.CVD = {
       "nome": "Ortognática"
     }
   ],
-  "rev": 1796222731302,
+  "rev": 1796306324098,
   "filtros": {
     "aplicacoes": {
       "desgaste": "Desgaste e preparo",
