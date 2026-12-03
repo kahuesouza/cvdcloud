@@ -1222,6 +1222,45 @@ window.CVD = {
       "tags": []
     },
     {
+      "titulo": "Aula rápida · O que é Piezo?",
+      "tipo": "apoio",
+      "produto": "geral",
+      "familia": "aula-piezo",
+      "idioma": "pt",
+      "novo": true,
+      "mb": 104,
+      "thumb": "img/t/aula-piezo-pt.webp",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/aula-piezo-cvdentus-pt.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/aula-piezo-cvdentus-pt.mp4",
+      "tags": []
+    },
+    {
+      "titulo": "Quick lesson · What is Piezo?",
+      "tipo": "apoio",
+      "produto": "geral",
+      "familia": "aula-piezo",
+      "idioma": "en",
+      "novo": true,
+      "mb": 103,
+      "thumb": "img/t/aula-piezo-en.webp",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/aula-piezo-cvdentus-en.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/aula-piezo-cvdentus-en.mp4",
+      "tags": []
+    },
+    {
+      "titulo": "Clase rápida · ¿Qué es Piezo?",
+      "tipo": "apoio",
+      "produto": "geral",
+      "familia": "aula-piezo",
+      "idioma": "es",
+      "novo": true,
+      "mb": 105,
+      "thumb": "img/t/aula-piezo-es.webp",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/aula-piezo-cvdentus-es.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/aula-piezo-cvdentus-es.mp4",
+      "tags": []
+    },
+    {
       "titulo": "Piezo na Odontologia Moderna",
       "tipo": "treinamento",
       "produto": "geral",
