@@ -38,7 +38,7 @@ window.CVD_LUPAS = {
      },
      "video": {
       "baixar": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/lupas/lupa-flip-kepler-video-2.mp4",
-      "mb": 3.3
+      "mb": 4.5
      }
     },
     {
