@@ -1489,6 +1489,7 @@ window.addEventListener('appinstalled', () => { promptInstalar = null; render();
 const NOVIDADES = [
   { url: 'https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/aula-piezo-cvdentus-pt.mp4', img: 'img/novidades/piezo-pt.webp', kicker: 'Aula rápida · 2 min 54', titulo: 'O que é Piezo?', texto: 'Entenda o que existe dentro de um ultrassom piezoelétrico.', idiomas: 'Disponível em 3 idiomas · PT · EN · ES' },
   { url: 'https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/manutencao-periomate-cvdentus.mp4', img: 'img/novidades/periomate.webp', kicker: 'Manutenção · NSK Perio-Mate · 1 min 05', titulo: 'Como limpar o seu Perio-Mate', texto: 'O passo a passo em 8 etapas, com a Dra. Mariana Maia.' },
+  { url: 'https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/apresentacao-periomate-cvdentus.mp4', img: 'img/novidades/apresentacao-periomate.webp', kicker: 'Apresentação · NSK Perio-Mate · 75 s', titulo: 'Conheça o Perio-Mate', texto: 'Como ele funciona, em 75 segundos.' },
 ];
 function bannerNovidades(){
   const idDe = u => { const m = D.materiais.find(x => x.url === u); return m ? m.id : null; };
@@ -1838,7 +1839,7 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v169';
+const VERSAO_APP = 'v170';
 function gateHtml(corpo){ return `<div class="gate-in"><img class="logo-g" src="img/logo.svg" alt="cvdcloud">${corpo}</div>`; }
 const LOADER = '<div class="loader-linha" role="status" aria-label="Carregando"></div>';
 /* olho para mostrar/ocultar senha nos campos type=password */
