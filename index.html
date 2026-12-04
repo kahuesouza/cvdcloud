@@ -370,8 +370,6 @@ nav.base a.on::after{content:"";position:absolute;top:-7px;left:50%;width:26px;h
 .natal-card svg{color:#12805c;width:26px;height:26px;flex:none}
 html.natal{--acento:#b42318;--acento-tinta:#912018;--acento-fundo:#fdecea;--neve:rgba(120,140,170,.35)}
 html.natal[data-theme="dark"]{--acento:#ff8a80;--acento-tinta:#ffb4ab;--acento-fundo:#3a1714;--neve:rgba(255,255,255,.5)}
-html.natal .bar::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;pointer-events:none;
-  background:repeating-linear-gradient(90deg,#c0262d 0 16px,transparent 16px 22px,#12805c 22px 38px,transparent 38px 44px)}
 html.natal body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background-image:radial-gradient(circle,var(--neve) 1.4px,transparent 2px),radial-gradient(circle,var(--neve) 1px,transparent 1.6px);
   background-size:160px 160px,110px 110px;background-position:0 0,30px 50px;animation:neve 24s linear infinite}
@@ -1863,7 +1861,7 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v172';
+const VERSAO_APP = 'v173';
 function gateHtml(corpo){
   // Tema natalino: só na tela de carregamento (até 31/12/2026)
   const nat = document.documentElement.classList.contains('natal') && corpo === LOADER;
