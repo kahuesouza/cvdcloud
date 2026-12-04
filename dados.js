@@ -1222,6 +1222,18 @@ window.CVD = {
       "tags": []
     },
     {
+      "titulo": "Apresentação do Perio-Mate (75 s)",
+      "tipo": "apoio",
+      "produto": "perio-mate",
+      "idioma": "pt",
+      "novo": true,
+      "mb": 17.4,
+      "thumb": "img/t/apresentacao-periomate.webp",
+      "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/apresentacao-periomate-cvdentus.mp4",
+      "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/apresentacao-periomate-cvdentus.mp4",
+      "tags": []
+    },
+    {
       "titulo": "Manutenção do Perio-Mate em 8 passos",
       "tipo": "apoio",
       "produto": "perio-mate",
