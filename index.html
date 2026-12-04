@@ -88,7 +88,7 @@ main{max-width:720px;margin:0 auto;padding:6px 18px 28px}
 .novd{margin-top:6px}
 .novd-trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none;margin:12px -18px 0;padding:0 18px;touch-action:pan-x pan-y}
 .novd-trilho::-webkit-scrollbar{display:none}
-.novd-s{position:relative;flex:0 0 100%;scroll-snap-align:start;height:clamp(200px,46vw,300px);border-radius:18px;overflow:hidden;background:#0b1020;color:#fff;display:block;box-shadow:0 10px 28px -14px rgba(10,20,60,.55)}
+.novd-s{position:relative;flex:0 0 min(100%,720px);scroll-snap-align:start;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0b1020;color:#fff;display:block;box-shadow:0 10px 28px -14px rgba(10,20,60,.55)}
 .novd-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .8s var(--ease)}
 .novd-s:hover img{transform:scale(1.03)}
 .novd-s::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,28,0) 30%,rgba(6,10,28,.85) 100%)}
@@ -1835,7 +1835,7 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v166';
+const VERSAO_APP = 'v167';
 function gateHtml(corpo){ return `<div class="gate-in"><img class="logo-g" src="img/logo.svg" alt="cvdcloud">${corpo}</div>`; }
 const LOADER = '<div class="loader-linha" role="status" aria-label="Carregando"></div>';
 /* olho para mostrar/ocultar senha nos campos type=password */
