@@ -10,7 +10,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com wss://*.firebaseio.com; frame-src https://*.firebaseapp.com https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffffff" id="meta-tema">
-<script>try{var t=JSON.parse(localStorage.getItem('cvd.tema')||'"escuro"');if(t==='escuro'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('meta-tema').setAttribute('content','#000000')}}catch(e){}</script>
+<script>if(new Date()<new Date(2027,0,1))document.documentElement.classList.add('natal');try{var t=JSON.parse(localStorage.getItem('cvd.tema')||'"escuro"');if(t==='escuro'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('meta-tema').setAttribute('content','#000000')}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icone-192.png">
@@ -363,6 +363,20 @@ nav.base a.on::after{content:"";position:absolute;top:-7px;left:50%;width:26px;h
 
 @media (min-width:640px){ .tiles{grid-template-columns:repeat(3,1fr)} .tile.destaque{grid-column:span 3} .grade{grid-template-columns:repeat(3,1fr)} }
 .filtros-busca{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.filtros-busca select{flex:1 1 150px;min-width:0;font:600 13px Montserrat,system-ui,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--linha);background:var(--surface2);color:var(--texto)}
+/* ---------- tema natalino (até 31/12/2026; claro e escuro) ---------- */
+.natal-card{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 16px;border-radius:var(--raio);background:var(--surface);border:1px solid var(--linha);border-left:4px solid #c0262d}
+.natal-card b{display:block;font-weight:800;font-size:15px}
+.natal-card small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+.natal-card svg{color:#12805c;width:26px;height:26px;flex:none}
+html.natal{--acento:#b42318;--acento-tinta:#912018;--acento-fundo:#fdecea;--neve:rgba(120,140,170,.35)}
+html.natal[data-theme="dark"]{--acento:#ff8a80;--acento-tinta:#ffb4ab;--acento-fundo:#3a1714;--neve:rgba(255,255,255,.5)}
+html.natal .bar::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#c0262d 0 16px,transparent 16px 22px,#12805c 22px 38px,transparent 38px 44px)}
+html.natal body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(circle,var(--neve) 1.4px,transparent 2px),radial-gradient(circle,var(--neve) 1px,transparent 1.6px);
+  background-size:160px 160px,110px 110px;background-position:0 0,30px 50px;animation:neve 24s linear infinite}
+@keyframes neve{to{background-position:0 320px,30px 380px}}
+@media (prefers-reduced-motion: reduce){ html.natal body::before{animation:none} }
 </style>
 <link rel="stylesheet" href="cloud.css?v78">
 </head>
@@ -603,6 +617,7 @@ function telaInicio(){
   ].join('');
   return { titulo:'Materiais', inicio:true, corpo: `
     ${bannerInstalar()}
+    ${bannerNatal()}
     ${bannerNovidades()}
     ${secao('Equipamentos')}
     <div class="rolagem">${cards}</div>
@@ -1528,6 +1543,11 @@ document.addEventListener('scroll', e => {
   const i = novdAtual(t);
   t.closest('.novd').querySelectorAll('.novd-dot').forEach((d, k) => d.classList.toggle('on', k === i));
 }, true);
+// Tema natalino: ativo até 31/12/2026 (a classe 'natal' no <html> é colocada no carregamento)
+function bannerNatal(){
+  if(!document.documentElement.classList.contains('natal')) return '';
+  return `<div class="natal-card anima">${ic('estrela')}<div><b>Feliz Natal!</b><small>Obrigado por fazer parte da CVDentus em 2026. Ótimas festas para você e sua equipe.</small></div></div>`;
+}
 function bannerInstalar(){
   if(appInstalado() || ls.get('ocultarInstalar', false)) return '';
   const x = `<button class="x" data-fechar-instalar aria-label="Fechar">${ic('x')}</button>`;
@@ -1839,7 +1859,7 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v170';
+const VERSAO_APP = 'v171';
 function gateHtml(corpo){ return `<div class="gate-in"><img class="logo-g" src="img/logo.svg" alt="cvdcloud">${corpo}</div>`; }
 const LOADER = '<div class="loader-linha" role="status" aria-label="Carregando"></div>';
 /* olho para mostrar/ocultar senha nos campos type=password */
