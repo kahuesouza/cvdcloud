@@ -1516,6 +1516,7 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt
 window.addEventListener('appinstalled', () => { promptInstalar = null; render(); });
 /* Novidades: banners que passam sozinhos em loop; a pessoa também pode arrastar, usar as setas ou os pontinhos */
 const NOVIDADES = [
+  { img: 'img/novidades/confraternizacao-2026.webp', titulo: 'Confraternização CVDvale 2026', semLink: true },
   { url: 'https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/aula-piezo-cvdentus-pt.mp4', img: 'img/novidades/piezo-pt.webp', kicker: 'Aula rápida · 2 min 54', titulo: 'O que é Piezo?', texto: 'Entenda o que existe dentro de um ultrassom piezoelétrico.', idiomas: 'Disponível em 3 idiomas · PT · EN · ES' },
   { url: 'https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/manutencao-periomate-cvdentus.mp4', img: 'img/novidades/periomate.webp', kicker: 'Manutenção · NSK Perio-Mate · 1 min 05', titulo: 'Como limpar o seu Perio-Mate', texto: 'O passo a passo em 8 etapas, com a Dra. Mariana Maia.' },
   { url: 'https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/apresentacao-periomate-cvdentus.mp4', img: 'img/novidades/apresentacao-periomate.webp', kicker: 'Apresentação · NSK Perio-Mate · 75 s', titulo: 'Conheça o Perio-Mate', texto: 'Como ele funciona, em 75 segundos.' },
@@ -1523,6 +1524,8 @@ const NOVIDADES = [
 function bannerNovidades(){
   const idDe = u => { const m = D.materiais.find(x => x.url === u); return m ? m.id : null; };
   const slides = NOVIDADES.map((n, i) => {
+    if(n.semLink) return `<div class="novd-s novd-s-fixo" role="img" aria-label="${esc(n.titulo)}">
+      <img src="${esc(n.img)}" alt="${esc(n.titulo)}" loading="${i ? 'lazy' : 'eager'}"></div>`;
     const id = idDe(n.url);
     return `<a class="novd-s" href="${esc(n.url)}" ${id ? `data-video="${id}"` : 'target="_blank" rel="noopener"'} aria-label="${esc(n.titulo)}">
       <img src="${esc(n.img)}" alt="" loading="${i ? 'lazy' : 'eager'}">
@@ -1888,7 +1891,7 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v177';
+const VERSAO_APP = 'v178';
 function gateHtml(corpo){
   // Tema natalino: só na tela de carregamento (até 31/12/2026)
   const nat = document.documentElement.classList.contains('natal') && corpo === LOADER;
