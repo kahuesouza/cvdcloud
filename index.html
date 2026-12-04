@@ -379,6 +379,18 @@ html.natal body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
 .gate-in.natal-carga{position:relative;overflow:hidden;padding-top:0}
 .gate-in.natal-carga .nat-guirlanda{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(620px,140%);max-width:none;pointer-events:none}
 .gate-in.natal-carga .logo-g{margin-top:150px}
+/* enfeites fixos nas bordas e no topo (só na versão natalina) */
+html.natal .bar{height:calc(86px + env(safe-area-inset-top));padding-top:calc(34px + env(safe-area-inset-top))}
+#nat-decor{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+#nat-decor .nd-topo{position:absolute;top:0;left:0;right:0;height:34px;background:url(img/natal/guirlanda-pinheiro-luzes.png) center top/auto 34px repeat-x}
+#nat-decor .nd-esq{position:absolute;top:0;bottom:0;left:0;width:30px;background:url(img/natal/guirlanda-lateral-esq.png) left top/30px auto repeat-y}
+#nat-decor .nd-dir{position:absolute;top:0;bottom:0;right:0;width:30px;background:url(img/natal/guirlanda-lateral-dir.png) right top/30px auto repeat-y}
+#nat-decor img{position:absolute;display:block;height:auto}
+#nat-decor .nd-topo-e{top:26px;width:30px}
+#nat-decor .nd-lat{width:40px}
+#nat-decor .nd-esq-e{left:-4px}
+#nat-decor .nd-dir-e{right:-4px}
+@media (max-width:899px){ #nat-decor .nd-lat,#nat-decor .nd-esq-e,#nat-decor .nd-dir-e,#nat-decor .nd-topo-e{display:none} #nat-decor .nd-esq,#nat-decor .nd-dir{width:18px;background-size:18px auto} }
 </style>
 <link rel="stylesheet" href="cloud.css?v78">
 </head>
@@ -1545,6 +1557,21 @@ document.addEventListener('scroll', e => {
   const i = novdAtual(t);
   t.closest('.novd').querySelectorAll('.novd-dot').forEach((d, k) => d.classList.toggle('on', k === i));
 }, true);
+// Enfeites fixos nas bordas e no topo (tema natalino, até 31/12/2026)
+function natalDecor(){
+  if(!document.documentElement.classList.contains('natal') || document.getElementById('nat-decor')) return;
+  const ens = ['enfeite-bola-vermelha','enfeite-estrela','enfeite-bola-verde','enfeite-sino','enfeite-bola-azul','enfeite-pinheiro'];
+  const img = (cls, pos, nome) => `<img class="${cls}" style="${pos}" src="img/natal/${nome}.png" alt="">`;
+  let h = '<div class="nd-topo"></div><div class="nd-esq"></div><div class="nd-dir"></div>';
+  [12, 30, 48, 66, 84].forEach((t, i) => {
+    h += img('nd-lat nd-esq-e', `top:${t}%`, ens[i % 6]);
+    h += img('nd-lat nd-dir-e', `top:${t + 8}%`, ens[(i + 3) % 6]);
+  });
+  [18, 36, 54, 72, 90].forEach((l, i) => { h += img('nd-topo-e', `left:${l}%`, ens[(i + 1) % 6]); });
+  const d = document.createElement('div'); d.id = 'nat-decor'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = h;
+  document.body.appendChild(d);
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', natalDecor); else natalDecor();
 // Tema natalino: ativo até 31/12/2026 (a classe 'natal' no <html> é colocada no carregamento)
 function bannerNatal(){
   if(!document.documentElement.classList.contains('natal')) return '';
@@ -1861,7 +1888,7 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v176';
+const VERSAO_APP = 'v177';
 function gateHtml(corpo){
   // Tema natalino: só na tela de carregamento (até 31/12/2026)
   const nat = document.documentElement.classList.contains('natal') && corpo === LOADER;
