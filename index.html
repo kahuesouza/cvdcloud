@@ -377,6 +377,10 @@ html.natal body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-eve
   background-size:160px 160px,110px 110px;background-position:0 0,30px 50px;animation:neve 24s linear infinite}
 @keyframes neve{to{background-position:0 320px,30px 380px}}
 @media (prefers-reduced-motion: reduce){ html.natal body::before{animation:none} }
+/* tela de carregamento natalina */
+.gate-in.natal-carga{position:relative;overflow:hidden;padding-top:0}
+.gate-in.natal-carga .nat-guirlanda{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(620px,140%);max-width:none;pointer-events:none}
+.gate-in.natal-carga .logo-g{margin-top:150px}
 </style>
 <link rel="stylesheet" href="cloud.css?v78">
 </head>
@@ -1859,8 +1863,12 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v171';
-function gateHtml(corpo){ return `<div class="gate-in"><img class="logo-g" src="img/logo.svg" alt="cvdcloud">${corpo}</div>`; }
+const VERSAO_APP = 'v172';
+function gateHtml(corpo){
+  // Tema natalino: só na tela de carregamento (até 31/12/2026)
+  const nat = document.documentElement.classList.contains('natal') && corpo === LOADER;
+  return `<div class="gate-in${nat ? ' natal-carga' : ''}">${nat ? '<img class="nat-guirlanda" src="img/natal/guirlanda-pinheiro-luzes.png" alt="">' : ''}<img class="logo-g" src="img/logo.svg" alt="cvdcloud">${corpo}</div>`;
+}
 const LOADER = '<div class="loader-linha" role="status" aria-label="Carregando"></div>';
 /* olho para mostrar/ocultar senha nos campos type=password */
 const OLHO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
