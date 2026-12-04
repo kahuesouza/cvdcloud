@@ -92,7 +92,9 @@ main{max-width:720px;margin:0 auto;padding:6px 18px 28px}
 .novd-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .8s var(--ease)}
 .novd-s:hover img{transform:scale(1.03)}
 .novd-s::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,28,0) 30%,rgba(6,10,28,.85) 100%)}
-.novd-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:16px 18px;display:grid;gap:4px}
+.novd-txt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.novd-lang{font-size:12px;font-weight:700;color:#fff;background:rgba(255,255,255,.18);padding:7px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+.painel-idiomas{margin:0 0 14px}
 .novd-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9db9f8}
 .novd-t{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
 .novd-p{font-size:13px;opacity:.85;line-height:1.35}
@@ -1253,7 +1255,8 @@ function painelVideo(x){
   const dl = linkDownload(x), tam = tamDownload(x), t = THUMBS[x.url], fav = favs.has(x.id);
   const sub = metaDe(x, {produto:true}).replace(/<br>.*/, '').replace(/<[^>]+>/g, '');
   const tvChips = x.tv ? `<div class="lf-vchips" role="tablist"><button class="lf-vchip on" role="tab" data-tvver="orig" data-tvid="${x.id}">Original</button><button class="lf-vchip" role="tab" data-tvver="tv" data-tvid="${x.id}">Horizontal (girado)</button></div>` : '';
-  abrirPainel(`${tvChips}<div class="player"><video controls playsinline preload="metadata" ${t ? `poster="img/t/${t[0]}"` : ''} src="${esc(srcVid(x))}"></video></div>
+  const idiomas = chipsIdioma(x) ? `<div class="painel-idiomas">${chipsIdioma(x)}</div>` : '';
+  abrirPainel(`${idiomas}${tvChips}<div class="player"><video controls playsinline preload="metadata" ${t ? `poster="img/t/${t[0]}"` : ''} src="${esc(srcVid(x))}"></video></div>
     <h3 style="margin-top:14px">${esc(x.titulo)}</h3><p class="sub">${sub}</p>
     <div class="botoes">${btnLoop()}${dl ? `<a class="btn prim" href="${esc(dl)}" download data-dl="${x.id}" data-mb="${tam||0}">${ic('download')}Baixar vídeo${tam ? ` <small>${fmtTam(tam)}</small>` : ''}</a>` : ''}
       ${x.tv ? `<a class="btn sec" href="${esc(x.tv)}" download data-dl="${x.id}" data-mb="${x.tvMb||0}">${ic('download')}Baixar versão horizontal (TV)${x.tvMb ? ` <small>${fmtTam(x.tvMb)}</small>` : ''}</a>` : ''}
@@ -1484,7 +1487,7 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt
 window.addEventListener('appinstalled', () => { promptInstalar = null; render(); });
 /* Novidades: banners que passam sozinhos em loop; a pessoa também pode arrastar, usar as setas ou os pontinhos */
 const NOVIDADES = [
-  { url: 'https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/aula-piezo-cvdentus-pt.mp4', img: 'img/novidades/piezo-pt.webp', kicker: 'Aula rápida · 2 min 54', titulo: 'O que é Piezo?', texto: 'Entenda o que existe dentro de um ultrassom piezoelétrico.' },
+  { url: 'https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/aula-piezo-cvdentus-pt.mp4', img: 'img/novidades/piezo-pt.webp', kicker: 'Aula rápida · 2 min 54', titulo: 'O que é Piezo?', texto: 'Entenda o que existe dentro de um ultrassom piezoelétrico.', idiomas: 'Disponível em 3 idiomas · PT · EN · ES' },
   { url: 'https://github.com/kahuesouza/cvdentus-arquivos/releases/download/procedimentos/manutencao-periomate-cvdentus.mp4', img: 'img/novidades/periomate.webp', kicker: 'Manutenção · NSK Perio-Mate · 1 min 05', titulo: 'Como limpar o seu Perio-Mate', texto: 'O passo a passo em 8 etapas, com a Dra. Mariana Maia.' },
 ];
 function bannerNovidades(){
@@ -1493,7 +1496,7 @@ function bannerNovidades(){
     const id = idDe(n.url);
     return `<a class="novd-s" href="${esc(n.url)}" ${id ? `data-video="${id}"` : 'target="_blank" rel="noopener"'} aria-label="${esc(n.titulo)}">
       <img src="${esc(n.img)}" alt="" loading="${i ? 'lazy' : 'eager'}">
-      <span class="novd-txt"><span class="novd-go">${ic('playcheio')}Assistir</span></span></a>`;
+      <span class="novd-txt"><span class="novd-go">${ic('playcheio')}Assistir</span>${n.idiomas ? `<span class="novd-lang">${esc(n.idiomas)}</span>` : ''}</span></a>`;
   }).join('');
   const dots = NOVIDADES.map((n, i) => `<button class="novd-dot${i ? '' : ' on'}" data-i="${i}" aria-label="Novidade ${i + 1}"></button>`).join('');
   return `<section class="novd anima" aria-roledescription="carrossel" aria-label="Novidades">
@@ -1835,7 +1838,7 @@ function atualizarDicasDoItem(x){
 /* ===================== Acesso obrigatório (login) e carregamento do catálogo ===================== */
 const gateEl = document.getElementById('gate');
 let appIniciado = false, carregandoCatalogo = false, modoGate = 'entrar';
-const VERSAO_APP = 'v167';
+const VERSAO_APP = 'v168';
 function gateHtml(corpo){ return `<div class="gate-in"><img class="logo-g" src="img/logo.svg" alt="cvdcloud">${corpo}</div>`; }
 const LOADER = '<div class="loader-linha" role="status" aria-label="Carregando"></div>';
 /* olho para mostrar/ocultar senha nos campos type=password */
@@ -2126,6 +2129,7 @@ document.addEventListener('click', e=>{
   }
   const idm = t.closest('[data-idioma]'); if(idm){
     e.preventDefault(); e.stopPropagation();
+    if(idm.closest('#painel')){ const vp = TODOS[idm.dataset.idioma]; if(vp) painelVideo(vp); return; }
     const v = TODOS[idm.dataset.idioma], row = idm.closest('.linha');
     if(v && row){ ls.set('idioma_' + v.familia, v.idioma || 'pt'); const tmp = document.createElement('div'); tmp.innerHTML = linha(v, { fixo:true }); const n = tmp.firstElementChild; n.classList.remove('anima'); row.replaceWith(n); }
     return;
