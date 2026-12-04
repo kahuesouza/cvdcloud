@@ -214,7 +214,7 @@ window.CVD = {
       "grupo360": "lupa",
       "idioma": "pt",
       "novo": true,
-      "mb": 4.5,
+      "mb": 3.3,
       "url": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/lupas/lupa-flip-kepler-video-2.mp4",
       "baixarUrl": "https://github.com/kahuesouza/cvdentus-arquivos/releases/download/lupas/lupa-flip-kepler-video-2.mp4",
       "tags": []
